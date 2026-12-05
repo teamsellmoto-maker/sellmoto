@@ -1,0 +1,455 @@
+<title>SellMoto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Apni car bechna hai? Right भाव, Right Now. Gorakhpur, Lucknow, Basti, Ayodhya aur Purvanchal mein ghar baithe car bechein.">
+<meta name="theme-color" content="#06386B">
+<style>
+/* Layout: one narrow "lane" column (max 640px on phones-first), dashed road-lane dividers from the logo between sections, sticky action bar at the bottom. System fonts only = 0 KB font download on 2G/3G. */
+:root{
+  --blue:#0059b2; --navy:#06386B; --orange:#F57C00; --orange-dk:#D96800;
+  --wa:#1FA855; --ink:#14233a; --muted:#4d5d73; --line:#d6e2f0;
+  --bg:#ffffff; --tint:#eef4fb; --card:#ffffff;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Mangal",sans-serif;
+  --f-disp:"Arial Black","Segoe UI Black",system-ui,"Noto Sans Devanagari",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);margin:0;padding-bottom:84px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h2{font-size:1.55rem;color:var(--navy)}
+p{margin:0}
+a{color:var(--blue)}
+.bhav{color:var(--orange)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.sec{padding-block:36px}
+.lane{height:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 22px,transparent 22px 34px);opacity:.18;margin:0}
+.eyebrow{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+
+/* header */
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+header img{height:40px;width:auto;display:block}
+.hcall{display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px;font-size:.95rem;white-space:nowrap}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--blue) 100%);color:#fff}
+.hero .wrap{display:grid;gap:22px;padding-block:24px 30px}
+.hero h1{font-family:var(--f-disp);font-size:clamp(1.75rem,7vw,2.6rem);letter-spacing:-.01em}
+.hero h1 .bhav{color:#FFB24D}
+.hero .sub{font-size:1.05rem;color:#dbe8f7;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 11px;border-radius:999px;font-size:.88rem;font-weight:600}
+.carart{margin-top:16px;max-width:100%}
+.brands{font-size:.85rem;color:#c9dcf2;margin-top:4px}
+
+/* form card */
+.formcard{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(6,56,107,.35);min-width:0}
+.formcard h2{font-size:1.25rem}
+.formcard .note{font-size:.88rem;color:var(--muted);margin-top:2px}
+form{display:grid;gap:12px;margin-top:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+input,select{width:100%;min-height:50px;border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font-size:1rem}
+input:focus,select:focus{border-color:var(--blue);outline:none}
+.err{color:#B3261E;font-size:.82rem;min-height:0}
+.err:empty{display:none}
+.consent{font-size:.78rem;color:var(--muted);line-height:1.45}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:12px;font-weight:800;font-size:1.1rem;cursor:pointer;text-decoration:none;padding:0 16px}
+.btn-or{background:var(--orange);color:#fff;box-shadow:0 4px 0 var(--orange-dk)}
+.btn-or:active{transform:translateY(2px);box-shadow:0 2px 0 var(--orange-dk)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-bl{background:var(--navy);color:#fff}
+.ok{text-align:center;display:grid;gap:12px;margin-top:10px}
+.ok .tick{font-size:2.4rem;color:var(--wa);line-height:1}
+.ok .lid{font-family:ui-monospace,monospace;background:var(--tint);padding:4px 8px;border-radius:6px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--tint);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-family:var(--f-disp);font-size:1.6rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;counter-increment:s}
+.steps .ic{width:52px;height:52px;border-radius:50%;background:var(--blue);display:grid;place-items:center;position:relative}
+.steps .ic::after{content:counter(s);position:absolute;top:-4px;right:-4px;background:var(--orange);color:#fff;font-size:.75rem;font-weight:800;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.steps h3{font-size:1.08rem;color:var(--navy)}
+.steps p{font-size:.95rem;color:var(--muted)}
+
+/* trust */
+.trust{display:grid;gap:12px;margin-top:18px}
+.tcard{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:14px}
+.tcard svg{width:48px;height:48px}
+.tcard h3{font-size:1.05rem}
+.tcard p{font-size:.92rem;color:var(--muted)}
+
+/* testimonials */
+.tests{display:grid;gap:12px;margin-top:18px}
+.tq{background:var(--tint);border-radius:14px;padding:16px;display:grid;gap:8px}
+.tq .stars{color:var(--orange);letter-spacing:2px}
+.tq .who{font-weight:700;color:var(--navy);font-size:.95rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;background:#FFE9D1;color:#8A4600;padding:2px 7px;border-radius:5px;vertical-align:middle}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;font-weight:700;padding:12px 28px 12px 0;list-style:none;position:relative;font-size:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:1.4rem;color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:12px;color:var(--muted);font-size:.96rem}
+
+/* cities + vision */
+.cities{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.cities li{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem}
+.vision{background:var(--navy);color:#fff;border-radius:16px;padding:22px;margin-top:6px}
+.vision h2{color:#fff}
+.vision p{color:#dbe8f7;margin-top:8px}
+
+/* footer */
+footer{background:#041F3D;color:#c8d6e8;font-size:.95rem}
+footer .wrap{display:grid;gap:18px;padding-block:30px}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:1rem;margin-bottom:6px}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 12px;text-decoration:none;font-weight:600}
+.copy{font-size:.8rem;color:#8ea4bf}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(6,56,107,.12);padding:8px max(10px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.bar .btn{min-height:52px;font-size:.98rem;padding:0 8px}
+
+/* chatbot */
+.chatfab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:31;width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(0,89,178,.4);cursor:pointer;display:grid;place-items:center}
+.chat{position:fixed;right:max(10px,env(safe-area-inset-right,0px));left:max(10px,env(safe-area-inset-left,0px));bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:32;max-width:380px;margin-left:auto;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(4,31,61,.3);display:flex;flex-direction:column;max-height:60vh;overflow:hidden}
+.chat .top{background:var(--navy);color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.chat .top button{background:none;border:0;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1}
+.msgs{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.m{max-width:85%;padding:9px 12px;border-radius:12px;font-size:.93rem}
+.m.b{background:var(--tint);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.quick button{border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 10px;font-size:.82rem;font-weight:600;cursor:pointer}
+.chat form{display:flex;gap:6px;padding:8px 10px 10px;margin:0;border-top:1px solid var(--line)}
+.chat input{min-height:44px}
+.chat form button{border:0;background:var(--orange);color:#fff;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer}
+
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:1.1fr 1fr;align-items:center;padding-block:44px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .steps li{grid-template-columns:1fr;text-align:left}
+  .trust,.tests{grid-template-columns:repeat(3,1fr)}
+  .tests{grid-template-columns:repeat(2,1fr)}
+  footer .wrap{grid-template-columns:1.4fr 1fr 1fr}
+  body{padding-bottom:0}
+  .bar{left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:16px;border:1px solid var(--line);width:440px}
+  .chatfab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+
+<header>
+  <div class="wrap">
+    <img src="data:image/webp;base64,UklGRnYWAABXRUJQVlA4IGoWAABwWwCdASpoAV4APpU+mkiloyKhLXQtMLASiWYBHkuI0La8/NL9P5zXJ/aJ8n06/2HYH9H46PuffD/u/7O+5P9OewJ46Pqe/t//N9Rv8P/yX7te9F/wv2q97/+Z/zPsAf3n+89an6A/8O/3Pp3ft38OX92/8fpYf//WH/Jf+V7Wf77+UfoH+NfTf5XjVdU+aX8u+6/7H+//uJ7J/6Lwb+I2oX+Tfzj/P+jN89/wO5f2n/Z/631AvbD6J/wP8F+7nm//2fof9lfYA/U//iccJ+C9QL+f/3v9e/YA/7v9F6Ffz//U//D3E/59/dfTQ9pXo8KOhcv5YNrzXVGZ+z9NThRhk2seeJMz/Qs4icPwmi3Vg0w23k8DZaxArR/60F1hi1zJjPzmMgZwmx8uBHmMUA1yTW/XMIbW1TTWQL35ieI2U3TDfDFUmAHH1KhNCVtj7uR579gabEVYMOfhB8UT2i3E5XE6RJU+N0HevA49mEbNQefOIKkuKhCzm+AGlEZnxq31xp6pI5awFKDDnRFd9C0yHgz5BXn7FMJ2jlVzgaZXCSm60taA3rpVE9jeQYz/1K2G1X8bJnT9SX+SQHErCPvPNsNNNBn2IpSss5zialTfXyEvrggo1b4oe138ChwZpoUGimp0FDMH6GgsXMofNP9rjY+s9M+KFFRmYShGsD3Rod//MioqPWze9dkYLYJJGockqkMgQc6BYnWyJE9HrbZPaHOqtNHGO+n6Pq63woMpJJODuRDFn+zR+OPgjuLw+i39yyP4nGjqRNRQB9dCDS+xY1zClsR6v13AO1Foddh3z/TlAiCmDtf+Q9G09heS4f3OJD0zT6KjQ36hEnCh/2OZt9MIbESjykNglhFQhz5MOnwTBF4i8J5jrXd23eZNTr8iZkpH2/rukMfHztZ7nRETkfzKID4dxrTfAQHrJgeZcWK0JC+pROVXWgPoX0yu0SLxoYdiEbmPpkIwI/5PcFeQyVV8QAD++5QAAALcXpgD/zMktLmFLzWsjyfOnBQaB5zwA0CrUW6PUquLLvFPMm3bF48+SU2kcj8ogLUQMU/gWF/6e18vyF7PQMb4vCtzap59z5QHJDPxEfZtehV9ijBYCskBJ1l4VvZCNALgg19pcG07zWVWnxhOCGoNfKjk6SuRZAWA4c2X4dYk8igVPjG5jAtbcIwCUWyn6psfIea8tr2qs//RhFxlQTQfZTa/K9RwYiy1T7hVUvS1O/bZgBrIWDY+b2e/1/2pjhM8sAsq1AquU8rLxrvBuIU/kqBle9yNQ1ZbeZHgK3rUCDVPvnr3sUBFQrZ/piJwNvEyhk2pzxHY5y36vcVrIwIlyy5oJMRoBpKpgq4FC+7frAckTtCwaNDtV2g4Kkb4519WJGksQzty2B1IuQJlq2ooVzADEYea26IgdP/hVYq5jqQw7lYzxtlBUht4TWY7TerO62CMSzD3FN6RAQr36xDGZWEKpLRc/hH28Nbd29QISdxoTdXtA09sWrYUobfUcCj/TKZicOUJlEoAAAJzV/H7gBJWlGxiU3c3bitne51ToYXMeBZt85gtT5n/bHhd/P0qaZIU/PSNVaZGf6gBGwXqWh5GN6Yu8u9sD8pw0UFH5nq75/Y4mpSegN/DzZBeKZH4+N/N40Uh+bNF51cXmxi/FwwghxW6ieTAhO6Zza/SYrHk+4DhQ3RMmnB35p3LK0EpNRLNa4kirFXJasN6FJvYUX2yL5/PUW/1THIUy3ujpTE/BG6nsU7LHO4HnhcFxx/hKDTSYSkv7x+/hArQW5b1cc6VGnh3aeOC14KciU7VPfMEftyCE1B8qzVEeOjJZzBDNGNKoMPgViFWqmQ48irhXEOwfGBFJv2sa+xX2Jt058MrkAMf3De14i8XxZw1pDUa5T5c6w4pXMVyJdNu5JRw4GQJGXSX+/lcdzsb0bdtBIUveXPug5m0TNNJ74uZ/Cd2jZHr4PuupKIwZfKJi+jeNnMIhXDNQvT3zdQIKA87UWcYP/LlB2z5K7p+dPisw+c2A7i3bXaSMBKlkm/1wzapEpHDH2zL6lw6BN5mpmHKZb4KVcsfv8O9vNZJIfOXRWqQzuDuXszKDSS/j53KO6q7Gp3QUNck5/B5/B37LLqKQVPv7Cw6Tn5qvMKLHh0YwqSr7jqkk2LpHZsw5PK9r2HyUpWU1bPGk51/0Z525/zhuXaQceZ11oHK5ZSzs1JUuXql2TrSYBXEph0KdxlOY8BW83/OiEn6ONJfd16qPGlj1im5Qs/XCexqycP7mbYEIETHJUmlbVaDwpbbadfdDNggkKCdyfDcPIeuEYJZaXk+3DTbY3GCMPJtwb6iAYNVw8v2PeG856shiOoKqKdo/nm69BRaLtlbgD92fwg7BgNHVRaVYyNYeHmFKzJnA/uKaeFPq1zj5RRVV/a+K98rnzCwr+lE/wKEzWbP7zDKmYFP/nUul06Dt4g37Mp9jAE7ybRtgRlsbNuMn6B0ev/IvQmy/pipieJHQBxASm2aofB2b6s3yZ1tpio0NopeNxbMwfViOKoZjlcqz5uQRTjrrXsbTjcKLCkzjJbIQr9MkxndWUoEptwikvQvO9HOSautVTh8UEMpD+FKjlANbHVJpXPVWkYv1FkjJYULpEgtLazCtDwx3lHaHIX7+3DyvXQnCUYiy8KpgqdG1/sAcsSIKysoSWvx0FONz63+TcEOgyctydQ3yuhlShFQk6wsH8rv+STOzVjm7Jq7OiqKsQrBLBiAAHwm3J/S35TuRAiS+MCeHCoavlN1o9CL4b5cDEKCrrc1QXJHalT53B0RJdCvFP5/otC+1fIifauZiw2i8Dd+G1y3WloW+c+AJBK1hoIYEj9OelwcfFkxT+Iy48c+7pB3T9SFQ/gqQ+mL0HJhHKc9Z80HelrkUgP6yenHuhe/jOSRUq0wHpjZPPQVhbSQ+5L/6MP1hfVpGrS64b4bzJiVqw8RZ2jArWNW4N5fi1h8csdfFOiZK5IF9tkp8RLMmNIcf19yUJsEBdrhJICrfPT2ykJGh4LOs6v4VvH3ghO5OPEa+wp8KKoOcjDYPqTMETUGrGYwS0d98BXKzBiR7YlbQh26lpTDd2mhz3Zy//X3Zj0oQ2iUVMhbAnCaDOA6Z1WKSK4naOveBqDYWpwKf9gQn/EnhxbdZp1V2VFcaFi9s19gIOLR4REN4vFQM8K1TjKXF6Nc1HtxzOdPddjXa00/DvrUFKW02cRV4vDuk51bKGQ9qJbd6/t85+DEcl+S/x7VFZGDDFnS0yXjKKL1R8I6S2GOhLXCA72RGP3CV5SO8hj3Vxyqaiw9dJpB6xCPXPRSIlropegcRZOpKfNccIH0n5ju1XHX0MCI7KxsunxariuNRTN64Y3DXCgxgWyh3PRA3R7waorZnArGeL/hXoYes5MujlAPtxstND2QhHNwnHEa4tPob/E7YRjFQE+iF/tuOZDAAUJkwzzObSV86U06bkP8HrgZmqZ9TWBuy4eAVLKgXZa6dCAsBrh5upyXfKc2BpjLiiEw48Z4OVhO1LNhl3HF8m5TMJsjtds5RAsqs1QhYA2W2x8DM4969nGW3EqzfsNkOFQGauUbNe3xQdC7LQkZHOLkjCYb4QNXYjnMdC6eu8yuN/wuPx9V+mq7cET2Clv/b8B8EV5PI46LytPnQ8dN47WRK2M2tG9JrjltXExVaaMrKVqD6xTRIpSJ8jGze/pwou+QBeT5K9lcWpucqq2F+spK2ubQLrOiMOBB2DXddxv+TKao8HcpyrfBEnBttMKh23FvSD2zYDoeIxq0ZbyG936bdyDIbim0KzicA74lbE+cHcDYuFAs0MmfGoYfLXoizwBZgrGfXUao69ESnng3Q75BKAIoxPvidaE//QkvGhWVrc31gMtot5yDOIut00+icz65usXx7NssbR3V7fGjdSbgK+aIpHkiT+X5HcR1V9TFtF6d6Pm33H213qGkQLPwqyI+4jzj7TcLsbCyelV67qDD/iRlUN6P7sJRKoIn/C4f2024PMZ4/9QUcQeYjDfDc5Hgza11RX75BE+s1D2iws7ivdZ8biBtSYxQibs6G0dFrkJ1zGHv1QmPCGjv0WbdqoNipK967PMhnLiERKxBhev8FF8X/pCxn3hYx/PA/BzTQeWWCo4K8aQDfDq0emo2CXj8lRWO1MlQr4NdNDJq1FrgDXtpK69S/AVSjMu8mKqLnwn/GhOsU1bOROoIuF3Sr1LlpZrxsqkO5b2fyRinrF0tIHkMoX3CR4XVOTR7yCgP0piSObvj314ofyhBnVqvm/ZOD5YfMCnTgJWdDC+idNhzOeStrQ/PqPXtaBfKVYPfli/VPqW66Ai186Oy3fdZMXDbjL/Pz/UjJgMOcYJGbbEL2ka14yGoy1uy/gsRwh8TOWoTK1Pshis3bLBBTV8icUU2r2tTBjyE01pgRO5HyvA7TIabbSlmurOTU4u0wtZzgFJJ3SuLWmBfYfnvHwRGlenx9coKTdP4EY2eCCNjKtiINRkczSDPewToimaDtAvAg1h6uSYuqDKB19GbVWFatz1beVdR/XglcWqYRD8OAzjBc7CMG1JjxYv8KekkXr6f+odyTx3niu09xSQB45WtzORP+vzGRHayxvzqyf4aYF//V3Oii+aoaiCEg2FQqQKOwF6VnBIe1GdaNGR/4Kjdmk16DsZPYvbFj6yel83vQNZH2knxWxfw/FnrqsSDQDlbYaGeObWz+iC+6QRYJ+OhjL8JTKf0sCYrVqoeoVSUmdZZHs3kZ3pmE+cuTq1tCodYrea6tNTjUOsmaTjdqw6M8PeKHAbi0wozUcH0B3XHFg/BTPZbLMHMDqOS3rgd5l42/h/MudyRg/c7Ko03Z7OVgRIrxzvR2aPLhig254X1vrbZQBgZBZtCNDiCnTyfIPyHlJGf3RCUxT0Ya/7Bg66D5QPNzqCSzBoTcCw5rZHEe9czVG5kyePbUytamxE4W/fI7VypqC723hFm0Kh5nvv5xgLQhVLXGNVoQQlVvIxTZSgKTdszzYx9aVgyN2t+1aSPnJC/8A8rAjyd5viyeiAQDExZk45jEWRB3PXddOY4671gGa5yYE067DImyLB8YmBe1LZw112fL0ZvFQic+tKAvrgtgk9Iya3JJsK4YFpwduhp1ppMKg6US9JYGt/YD3Q5Oktn7CE4vExMWGM2fhez6Yld6t6Ji+oK6Y/C4AvKxaukbgx0+kCTPZzkWPK0bNjSDrIagy68OP78oo8p1v9r1tV3hkX3t1QqNPC57sMDHQpYpyqxiw99E/BqXZNTUGTs+SGlvHDnz5Qrq2Y04KxjeC6mJOMuxCR4gWlAgaf6N/5Uu+HjXwU110z6PEgXpNtWhunncWHS17yeNJzm4St+9hTxsSFfS8kmQde1Px5bacSooJTF82+no/wPcc060G6Gca+kvDC5/zXML+h6KZrvVeOOyyM5wKAegc1R6egg8NUN5zHLV0cdQidnuDMEQUs2cNWce6j/2/cJXcGzLpvEEV2C/333Kf9eLqoub8ZXj0WtiFx8abL+sT0zIRNKoo2F8qhhvjBRaLeoO5eTlLSnibKp8b3/hARy3VRaC0ePfQchzgjxh0hJJbWIXQ5ICufTUi3T85caRJOhiExl4LeaY9Y7XPCjcz0GlFURTOd1a/9ZihCGXKHvS50/4/A6RdVbXsLECuoZSilS6EDQ+0ZO513OXC8GdbOqHneHKHx6xfipCec64qWNSwaPWJZNQ4vLm3Xn/4X7Ok4tBn6xiNkyiiiiA8Wh/ADfBSrOXPC/Rkccr4HcGHoT5Copvqz8NYtS0dZmX1V+TQqa2AlrdCs+v1arSdD1aFLKyPx9m8VLdTQTeqJN7rT5EBq//vBlay6KrCkPrlJ3yL50H5COzvDKUk9Be7XT02X5HJJRZBi8mr6VMjT7/eMwo3s4MtI6YTspQlx/Uo3jzX5vvStGLTtG0PHO703yengtvtx1mD3+OVEZgfcBRlBeIeoWCjzW7b10mkR8VaSVYfC+o4MqY2Fc50LAVgfGhgmk59lwk700jitlHuc7BkUcJLneodZma0Bie6t6pFrmmNwnZO7i+E8+5j5PkpyO8frR7ARsagEQg3A8DRNcyD7ymG1OG5qB0DSPVjvPEpVAsbADJcHd9Ew57y0wT7KBCMhE3KdacFN7XGvX6Ok4DW1AOlKq6l2JZYvWfnHOt7KmwWoTQcdfcua+ErkUca8S6XpeWOC6NqFjehuSzkGt254K6LJoUr6kv0n7ZZMkkuf7Nq48DxU5KMGJBTO/R+6rC5mHZPgCgaypaGfL7bJ6sBw8WXu6PPUOsem3s0X0k5p5fRjWh0RpJMSLuJohRPf8LkSlXHKE8gCUvqdqOeCqbN9LRJmx3NJdtnBYwUtfNCrDsR6h3k5C4T7YjluYdN5QnYQZqIYHeeKEqMfNeEWsE44emIR5P4CfrXe/8tf87v/37/JqmVf3oPzGgNxhv9ccUCjj6TA610fsYbAqYBb+Etb4xfKx975yOX+tHDmUapPS9YMKdN+Lwv8S8jleL0ze4hhc+CqmRS50WTkhFNRtgadL2eVEtEEg2nTMPfKU7SfVh2uVLmAMJHY3mz5c6nIX7uNEJg5xLxAUZU9QLQ9cEsIIONxr/y1rTAmNKN4D0I68YrOeeErP8KIyrFW7zy0ribX59pX0dirIWQZbe/RpujMwbuAlVhiH6DeF4bhc2kO7f/sRHQe48cY0+xRUxOlTHpFNJSe5Fn91NEmg0EcWNjPqI94oG5/TQf4uYvyV1C138kufPpQATTeJwSby3AdVzgXgBLb7nLpEcmJjV0fQRo5ohU51aUYEgiSBiWhsHhkm6g6NQ+58aN9FizZWVpWN7TUm/vTm2qGu79hYr8gePzzvR3SX/mFP6Jr2q4R0QWn9yVP47W598knnwNXAbRDKOyb8CLwys907Rh3YQp0imvWEyxtgyA31ZZzTwEnjhVAJmRPGA18F35kRVgEvbT8lvi8jtaJ5KPo6teyWc9SsTah7qKSJm4GwZ0islnZlJTtaJB6VF0CoSLYmVIEB29KkV7aeyiSLrK/+AhBQKz6ir7c77m4s4pkOfCNKebVTcWjqHSEG10Gy4PyfKwh4XnFllHJfE/fP340mU3aQ1s3rpBFyJunyq+IaSObN5EiEf6Vird/bP7BatS4rPpEdx5xfRDvtzPLRl/RPJybe400MaMAmlQR0++kZHi/OKYme6FAHygKFffWcBhjNj/XKVthwjHDU+t5Vjfd8cxHhFaBqC9iow75xhOjNsDpZKELwV4fb6aoUvoB/o0eLvbQWhEAU1uulEOdyAyHn45qSoETYsu0nZ9713ncQZXMF4IQxCF2oThlbuWkPa/zCVXr+PAgmgUfEsIKxxgaBwzl873Z/Csxt4rlH4XKfWUSOr+Sp+vsbIj6ivANHImJGvsRyMx6rFk9UpjoEFQBNWaybRZdu5318rTc6GPxLRc5MLJa0udYopOVan0kZqUQneCFPcPP+QZ/P+JJT/y+LpZ0T4RFxE/jLDhTkt9L1FRmYoo+0cIHzhrimJnkuBznzOSE/3unMojUoOnL/dX6M74P7AFOHfcfbn11vvK8JW01MLe3sHfQaFZBXREPSGQURVCixnA9vilg6XyuRNx2d6n803sc3zaq8UuAAAA==" alt="SellMoto — Right भाव Right Now" width="153" height="40">
+    <a class="hcall js-call" href="#" data-src="header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      Call Us
+    </a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Apni car bechna hai?<br>Right <span class="bhav">भाव</span>, Right Now.</h1>
+      <p class="sub">Ghar baithe free inspection, usi din offer, aur paisa seedha bank account mein. Gorakhpur se Ballia tak, hum aapke shehar mein hain.</p>
+      <ul class="chips" aria-label="Fayde">
+        <li>✓ Free inspection</li><li>✓ Same-day payment</li><li>✓ RC transfer free</li>
+      </ul>
+      <svg class="carart" viewBox="0 0 360 110" width="360" height="110" role="img" aria-label="Car illustration">
+        <path d="M18 78 C20 62 40 56 70 54 L110 30 C122 22 140 18 168 18 L222 18 C246 18 262 26 280 42 L300 56 C326 58 342 64 344 78 L344 84 L18 84 Z" fill="#FFFFFF" opacity=".95"/>
+        <path d="M122 34 L168 26 L168 52 L100 54 Z M178 26 L220 26 C236 26 248 32 262 46 L264 52 L178 52 Z" fill="#9CC3EA"/>
+        <path d="M30 64 C80 58 200 58 330 64" stroke="#F57C00" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="92" cy="84" r="20" fill="#14233a"/><circle cx="92" cy="84" r="9" fill="#F57C00"/>
+        <circle cx="282" cy="84" r="20" fill="#14233a"/><circle cx="282" cy="84" r="9" fill="#F57C00"/>
+        <path d="M0 106 H360" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="22 12" opacity=".4"/>
+      </svg>
+      <p class="brands">Maruti Suzuki · Hyundai · Honda · Tata · Mahindra · Toyota · Kia — har brand ki car lete hain.</p>
+    </div>
+
+    <div class="formcard" id="sell">
+      <div id="formWrap">
+        <h2>Apni car ka <span class="bhav">भाव</span> jaaniye</h2>
+        <p class="note">Sirf 30 second. Koi charge nahi, koi OTP nahi.</p>
+        <form id="leadForm" novalidate>
+          <div><label for="f-name">Aapka naam</label><input id="f-name" name="name" autocomplete="name" placeholder="जैसे: Ramesh Yadav" required><div class="err" id="e-name"></div></div>
+          <div><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 अंक का नंबर" required><div class="err" id="e-phone"></div></div>
+          <div><label for="f-city">Shehar</label>
+            <select id="f-city" name="city" required><option value="">Chuniye</option></select><div class="err" id="e-city"></div></div>
+          <div class="row2">
+            <div><label for="f-brand">Brand</label><select id="f-brand" name="brand" required><option value="">Brand</option></select></div>
+            <div><label for="f-model">Model</label><input id="f-model" name="model" list="models" placeholder="जैसे: Swift" required><datalist id="models"></datalist></div>
+          </div>
+          <div class="err" id="e-car"></div>
+          <div class="row2">
+            <div><label for="f-year">Saal (Model year)</label><select id="f-year" name="year" required><option value="">Saal</option></select></div>
+            <div><label for="f-km">Kitna chali (KM)</label><select id="f-km" name="km" required><option value="">KM</option></select></div>
+          </div>
+          <div class="err" id="e-yk"></div>
+          <button class="btn btn-or" type="submit">कार तुरंत बेचें →</button>
+          <p class="consent">Submit karke aap SellMoto ko apna naam, number aur car details sirf car ka offer dene ke liye call/WhatsApp karne ki anumati dete hain. Aap kabhi bhi WhatsApp par "STOP" bhejkar anumati wapas le sakte hain. <a href="#privacy">Privacy notice</a></p>
+        </form>
+      </div>
+      <div class="ok" id="okBox" hidden>
+        <div class="tick">✓</div>
+        <h2>Dhanyavaad, <span id="okName"></span>!</h2>
+        <p>Hamari team <b>30 minute</b> mein call karegi. Jaldi chahiye? Abhi WhatsApp karein.</p>
+        <p>Aapka request no: <span class="lid" id="okId"></span></p>
+        <a class="btn btn-wa js-wa" id="okWa" href="#" target="_blank" rel="noopener" data-src="form_success">WhatsApp par details bhejein</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Hum par bharosa kyun</p>
+    <div class="stats">
+      <div class="stat"><b>100+</b><span>Cars bik chuki</span></div>
+      <div class="stat"><b>20+</b><span>Shehron mein</span></div>
+      <div class="stat"><b>4.9★</b><span>Customer rating</span></div>
+      <div class="stat"><b>24/7</b><span>Support</span></div>
+    </div>
+  </div>
+</section>
+<div class="lane" aria-hidden="true"></div>
+
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="eyebrow">Kaise kaam karta hai</p>
+    <h2>4 aasaan step, bas</h2>
+    <ol class="steps">
+      <li><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><div><h3>Form bharein</h3><p>Naam, number aur car ki basic details. 30 second ka kaam.</p></div></li>
+      <li><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><div><h3>Free inspection</h3><p>Certified team ghar ya office aakar car check karegi.</p></div></li>
+      <li><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 5h10M7 9h10M10 5c3 0 5 2 5 4s-2 4-5 4H8l7 7"/></svg></div><div><h3>Offer paayein</h3><p>Inspection ke baad wahin par sahi भाव, bina chhupi katauti.</p></div></li>
+      <li><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div><div><h3>Aaram se bechein</h3><p>Paisa account mein, car hum le jaayenge, RC transfer hamari zimmedari.</p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="lane" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Aapki suraksha</p>
+    <h2>Bechne mein koi tension nahi</h2>
+    <div class="trust">
+      <div class="tcard"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#eef4fb"/><path d="M24 11l11 4v8c0 7-5 12-11 14-6-2-11-7-11-14v-8z" fill="#0059b2"/><path d="M19 24l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none"/></svg><div><h3>Safe Payment</h3><p>Paisa seedha bank account mein (NEFT/RTGS/UPI). Cash ka jhanjhat nahi.</p></div></div>
+      <div class="tcard"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#eef4fb"/><rect x="13" y="14" width="22" height="20" rx="2" fill="#0059b2"/><path d="M17 20h14M17 25h10M17 30h6" stroke="#fff" stroke-width="2"/><circle cx="33" cy="32" r="6" fill="#F57C00"/></svg><div><h3>Free RC Transfer</h3><p>RTO ka saara kaam hum karenge. Transfer hone tak aapko update milta rahega.</p></div></div>
+      <div class="tcard"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#eef4fb"/><path d="M12 22l12-9 12 9v13H12z" fill="#0059b2"/><rect x="21" y="27" width="6" height="8" fill="#F57C00"/></svg><div><h3>Doorstep Pickup</h3><p>Showroom jaane ki zaroorat nahi. Hum aapke ghar se car le jaate hain.</p></div></div>
+    </div>
+  </div>
+</section>
+<div class="lane" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Customers ki baat</p>
+    <h2>Gorakhpur wale kya kehte hain</h2>
+    <div class="tests" id="tests"></div>
+  </div>
+</section>
+<div class="lane" aria-hidden="true"></div>
+
+<section class="sec" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Aapke sawaal</p>
+    <h2>Aksar pooche jaane wale sawaal</h2>
+    <div style="margin-top:12px" id="faqList"></div>
+  </div>
+</section>
+<div class="lane" aria-hidden="true"></div>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="eyebrow">Hum yahan hain</p>
+    <h2>Purvanchal ke in shehron mein service</h2>
+    <ul class="cities" id="cityList"></ul>
+    <p style="margin-top:12px;color:var(--muted)">Head office: Noida, Uttar Pradesh. Aapka shehar list mein nahi? Phir bhi WhatsApp karein, hum koshish karenge.</p>
+    <div class="vision" style="margin-top:22px">
+      <p class="eyebrow" style="color:#FFB24D">Hamara vision</p>
+      <h2>IITian ka vision aur auto industry leader ka hard work hai SellMoto</h2>
+      <p>Chhote shehron mein car bechne wale ko bhi wahi imaandaar भाव aur seedha process milna chahiye jo metro mein milta hai. Bina dalali, bina chakkar.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="privacy">
+  <div class="wrap">
+    <div>
+      <h3>SellMoto</h3>
+      <p>Head Office: <span id="addr"></span></p>
+      <p>Phone: <span id="ftPhone"></span></p>
+      <p>Email: <span id="ftEmail"></span></p>
+    </div>
+    <div>
+      <h3>Follow karein</h3>
+      <div class="soc">
+        <a href="https://www.instagram.com/sell.moto/" target="_blank" rel="noopener" data-src="ig">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61580985938976" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/company/sell-moto/posts/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <h3>Privacy</h3>
+      <p style="font-size:.85rem">Hum aapka naam, number aur car details sirf aapko car ka offer dene ke liye lete hain. Kisi aur ko nahi bechte. Data hatwana ho to WhatsApp/email karein.</p>
+    </div>
+    <p class="copy">© 2026 SellMoto. Right भाव Right Now.</p>
+  </div>
+</footer>
+
+<div class="bar" role="navigation" aria-label="Turant sampark">
+  <div class="in">
+    <a class="btn btn-bl js-call" href="#" data-src="bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
+    <a class="btn btn-wa js-wa" href="#" target="_blank" rel="noopener" data-src="bar">
+      <!-- Swap this generic glyph for the official WhatsApp icon from Meta's brand resources before going live -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+    <a class="btn btn-or" href="#sell" data-src="bar_sell">कार बेचें</a>
+  </div>
+</div>
+
+<button class="chatfab" id="chatFab" aria-label="Sawaal poochein (chat)">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="SellMoto sahayak">
+  <div class="top"><span>SellMoto Sahayak</span><button id="chatClose" aria-label="Band karein">×</button></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Apna sawaal likhein…" autocomplete="off"><button type="submit">Bhejein</button></form>
+</div>
+
+<script>
+/* ====== EDIT THESE BEFORE GOING LIVE ====== */
+var CONFIG={
+  phone:"+91XXXXXXXXXX",           // e.g. +919876543210  (call button)
+  whatsapp:"91XXXXXXXXXX",         // digits only, no + (wa.me link)
+  email:"hello@sellmoto.in",       // placeholder
+  address:"Noida, Uttar Pradesh, India",
+  leadEndpoint:"",                 // Google Apps Script / CRM webhook URL; empty = WhatsApp-only
+  cities:["Gorakhpur","Lucknow","Basti","Ayodhya","Deoria","Kushinagar","Maharajganj","Mau","Ballia","Azamgarh"]
+};
+/* ========================================== */
+
+/* --- metrics: pushes to GA4/GTM dataLayer if present, plus optional beacon --- */
+window.dataLayer=window.dataLayer||[];
+function track(ev,p){p=p||{};p.event=ev;p.t=Date.now();try{window.dataLayer.push(p)}catch(e){}
+  if(window.gtag)try{gtag("event",ev,p)}catch(e){}
+  if(CONFIG.leadEndpoint&&navigator.sendBeacon)try{navigator.sendBeacon(CONFIG.leadEndpoint+"?ev="+ev,JSON.stringify(p))}catch(e){}}
+var utm={};try{new URLSearchParams(location.search).forEach(function(v,k){if(k.indexOf("utm_")==0)utm[k]=v})}catch(e){}
+track("page_land",{ref:document.referrer||"direct",utm:utm});
+
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+function waLink(msg){return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg)}
+var defaultWa="Namaste SellMoto, mujhe apni car bechni hai. Sahi भाव bataiye.";
+$$(".js-call").forEach(function(a){a.href="tel:"+CONFIG.phone;a.addEventListener("click",function(){track("call_click",{src:a.dataset.src})})});
+$$(".js-wa").forEach(function(a){if(a.id!=="okWa")a.href=waLink(defaultWa);a.addEventListener("click",function(){track("whatsapp_click",{src:a.dataset.src})})});
+$("#ftPhone").textContent=CONFIG.phone;$("#ftEmail").textContent=CONFIG.email;$("#addr").textContent=CONFIG.address;
+
+/* --- form data --- */
+var MODELS={
+ "Maruti Suzuki":["Alto 800","Alto K10","S-Presso","WagonR","Celerio","Swift","Dzire","Baleno","Ertiga","Brezza","Eeco","Ciaz","XL6","Fronx"],
+ "Hyundai":["Santro","Grand i10","Grand i10 Nios","i20","Aura","Venue","Creta","Verna","Xcent","Eon"],
+ "Honda":["Amaze","City","Jazz","WR-V","Brio","Elevate"],
+ "Tata":["Tiago","Tigor","Altroz","Punch","Nexon","Harrier","Safari","Indica","Indigo"],
+ "Mahindra":["Bolero","Bolero Neo","Scorpio","Scorpio-N","XUV300","XUV 3XO","XUV500","XUV700","Thar","KUV100"],
+ "Toyota":["Innova","Innova Crysta","Glanza","Etios","Fortuner","Urban Cruiser Hyryder"],
+ "Kia":["Sonet","Seltos","Carens"],
+ "Renault":["Kwid","Triber","Kiger","Duster"],
+ "Other":[]
+};
+function opt(sel,arr){arr.forEach(function(v){var o=document.createElement("option");o.value=o.textContent=v;sel.appendChild(o)})}
+opt($("#f-city"),CONFIG.cities.concat(["Other / अन्य"]));
+opt($("#f-brand"),Object.keys(MODELS));
+var y=new Date().getFullYear(),ys=[];for(var i=y;i>=2005;i--)ys.push(String(i));ys.push("2004 se pehle");opt($("#f-year"),ys);
+opt($("#f-km"),["10,000 se kam","10,000 – 30,000","30,000 – 50,000","50,000 – 80,000","80,000 – 1,20,000","1,20,000 se zyada"]);
+$("#f-brand").addEventListener("change",function(){var dl=$("#models");dl.innerHTML="";(MODELS[this.value]||[]).forEach(function(m){var o=document.createElement("option");o.value=m;dl.appendChild(o)})});
+$("#f-phone").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,10)});
+
+/* draft save (per-device convenience) */
+var FIELDS=["name","phone","city","brand","model","year","km"];
+try{var d=JSON.parse(localStorage.getItem("sm_draft")||"{}");FIELDS.forEach(function(f){if(d[f])$("#f-"+f).value=d[f]});if(d.brand)$("#f-brand").dispatchEvent(new Event("change"))}catch(e){}
+var started=false;
+$("#leadForm").addEventListener("input",function(){if(!started){started=true;track("form_start")}
+  try{var o={};FIELDS.forEach(function(f){o[f]=$("#f-"+f).value});localStorage.setItem("sm_draft",JSON.stringify(o))}catch(e){}});
+
+$("#leadForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v={};FIELDS.forEach(function(f){v[f]=$("#f-"+f).value.trim()});
+  var ok=true;function err(id,msg){$("#e-"+id).textContent=msg;if(msg)ok=false}
+  err("name",v.name.length<2?"Kripya apna naam likhein":"");
+  err("phone",/^[6-9]\d{9}$/.test(v.phone)?"":"Sahi 10 अंक ka mobile number daalein (6/7/8/9 se shuru)");
+  err("city",v.city?"":"Shehar chuniye");
+  err("car",v.brand&&v.model?"":"Brand aur model dono bharein");
+  err("yk",v.year&&v.km?"":"Saal aur KM chuniye");
+  if(!ok){track("form_error");var f=document.querySelector(".err:not(:empty)");if(f)f.scrollIntoView({block:"center"});return}
+  var id="SM-"+Date.now().toString(36).slice(-5).toUpperCase();
+  var lead={id:id,ts:new Date().toISOString(),utm:utm};FIELDS.forEach(function(f){lead[f]=v[f]});
+  track("form_submit",{lead_id:id,city:v.city,brand:v.brand});
+  if(CONFIG.leadEndpoint){try{fetch(CONFIG.leadEndpoint,{method:"POST",mode:"no-cors",body:JSON.stringify(lead)}).catch(function(){})}catch(x){}}
+  var msg="Namaste SellMoto 🙏\nRequest: "+id+"\nNaam: "+v.name+"\nMobile: "+v.phone+"\nShehar: "+v.city+"\nCar: "+v.brand+" "+v.model+" ("+v.year+")\nKM: "+v.km+"\nKripya sahi भाव bataiye.";
+  $("#okWa").href=waLink(msg);$("#okName").textContent=v.name.split(" ")[0];$("#okId").textContent=id;
+  $("#formWrap").hidden=true;$("#okBox").hidden=false;
+  try{localStorage.removeItem("sm_draft")}catch(x){}
+});
+
+/* --- testimonials: REPLACE with real customer reviews (with consent) before going live --- */
+var TESTS=[
+ {n:"[Customer ka naam]",c:"Gorakhpur",car:"Maruti Swift 2016",t:"Sample review — yahan asli customer ke shabd aayenge."},
+ {n:"[Customer ka naam]",c:"Gorakhpur",car:"Hyundai i10 2014",t:"Sample review — yahan asli customer ke shabd aayenge."},
+ {n:"[Customer ka naam]",c:"Gorakhpur",car:"Honda City 2015",t:"Sample review — yahan asli customer ke shabd aayenge."},
+ {n:"[Customer ka naam]",c:"Gorakhpur",car:"Maruti WagonR 2017",t:"Sample review — yahan asli customer ke shabd aayenge."}
+];
+$("#tests").innerHTML=TESTS.map(function(r){return '<figure class="tq" style="margin:0"><div class="stars" aria-label="5 star">★★★★★</div><blockquote style="margin:0">'+r.t+'</blockquote><figcaption class="who">'+r.n+', '+r.c+' · '+r.car+' <span class="tag">SAMPLE</span></figcaption></figure>'}).join("");
+
+/* --- FAQ --- */
+var FAQ=[
+ ["Kya inspection ke paise lagte hain?","Nahi. Inspection bilkul free hai, aur offer pasand na aaye to car na bechein. Koi charge nahi."],
+ ["Paisa kab aur kaise milega?","Deal final hote hi paisa seedha aapke bank account mein NEFT/RTGS/UPI se. Cash nahi, taaki aap surakshit rahein."],
+ ["RC transfer kaun karwayega?","Hum. RTO ka poora kaam (Form 29/30 aadi) SellMoto karta hai, bilkul free. Transfer hone tak aapko update dete rahenge."],
+ ["Loan wali car bech sakte hain?","Haan. Bacha hua loan hum bank ko chuka dete hain, aur baaki paisa aapko milta hai. NOC ka kaam bhi hum sambhalte hain."],
+ ["Kaun se kaagaz chahiye?","Original RC, insurance, aapka Aadhaar aur PAN card, aur car ki dono chaabiyan. Service record ho to aur achha bhaav milta hai."],
+ ["Purani ya accident wali car bhi lete ho?","Haan, har condition ki car dekhte hain. Inspection ke baad imaandaar भाव batayenge."],
+ ["Mera shehar list mein nahi hai, kya karun?","WhatsApp ya call karein. Purvanchal aur aas-paas ke zilon mein hum aksar aa jaate hain."]
+];
+$("#faqList").innerHTML=FAQ.map(function(q){return "<details><summary>"+q[0]+"</summary><p>"+q[1]+"</p></details>"}).join("");
+$("#cityList").innerHTML=CONFIG.cities.map(function(c){return "<li>"+c+"</li>"}).join("");
+
+/* --- basic rule-based chatbot (no 3rd-party script, ~2 KB) --- */
+var BOT=[
+ [/(price|bhav|भाव|kitna|value|rate|daam|kimat|कीमत)/i,"Sahi भाव car ki condition, saal aur KM par depend karta hai. Form bharein ya WhatsApp karein, free inspection ke baad wahin offer milega."],
+ [/(inspection|check|jaanch)/i,"Inspection free hai. Hamari certified team aapke ghar ya office aati hai, lagbhag 30-45 minute lagte hain."],
+ [/(payment|paisa|paise|money|bank|cash)/i,"Paisa seedha bank account mein NEFT/RTGS/UPI se, deal final hote hi."],
+ [/(rc|transfer|rto|kaagaz|document|papers)/i,"RC transfer hum free mein karwate hain. Chahiye: original RC, insurance, Aadhaar, PAN aur dono chaabiyan."],
+ [/(loan|emi|hypothecation|noc)/i,"Haan, loan wali car bhi bik jaati hai. Bacha loan hum bank ko chuka dete hain."],
+ [/(city|shehar|kahan|gorakhpur|lucknow|basti|ayodhya|deoria|kushinagar|maharajganj|mau|ballia|azamgarh)/i,"Hum Gorakhpur, Lucknow, Basti, Ayodhya, Deoria, Kushinagar, Maharajganj, Mau, Ballia aur Azamgarh mein hain. Head office Noida mein hai."],
+ [/(time|kitne din|kab tak|jaldi)/i,"Zyadatar cars inspection ke usi din ya agle din bik jaati hain."],
+ [/(hi|hello|namaste|hey)/i,"Namaste! Car bechne se jude kisi bhi sawaal ka jawab dunga."]
+];
+var chat=$("#chat"),msgs=$("#msgs");
+function say(t,who){var d=document.createElement("div");d.className="m "+(who||"b");d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function answer(q){say(q,"u");track("chatbot_query",{q:q.slice(0,60)});
+  for(var i=0;i<BOT.length;i++)if(BOT[i][0].test(q)){say(BOT[i][1]);return}
+  say("Iska sahi jawab hamari team degi. Neeche WhatsApp ya Call button dabayein, ya form bhar dein.")}
+var QUICK=["Sahi भाव kaise milega?","Inspection free hai?","Paisa kaise milega?","RC transfer?","Loan wali car?"];
+$("#quick").innerHTML=QUICK.map(function(q){return '<button type="button">'+q+'</button>'}).join("");
+$("#quick").addEventListener("click",function(e){if(e.target.tagName==="BUTTON")answer(e.target.textContent)});
+$("#chatFab").addEventListener("click",function(){chat.hidden=!chat.hidden;if(!chat.hidden){track("chatbot_open");if(!msgs.children.length)say("Namaste! 🙏 Main SellMoto Sahayak hoon. Neeche se sawaal chuniye ya likhiye.")}});
+$("#chatClose").addEventListener("click",function(){chat.hidden=true});
+$("#chatForm").addEventListener("submit",function(e){e.preventDefault();var v=$("#chatIn").value.trim();if(v){answer(v);$("#chatIn").value=""}});
+</script>
