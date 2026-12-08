@@ -13,6 +13,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);margin:0;padding-bottom:84px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -404,7 +405,16 @@ $("#leadForm").addEventListener("submit",function(e){
   if(CONFIG.leadEndpoint){try{fetch(CONFIG.leadEndpoint,{method:"POST",mode:"no-cors",body:JSON.stringify(lead)}).catch(function(){})}catch(x){}}
   var msg="Namaste SellMoto 🙏\nRequest: "+id+"\nNaam: "+v.name+"\nMobile: "+v.phone+"\nShehar: "+v.city+"\nCar: "+v.brand+" "+v.model+" ("+v.year+")\nKM: "+v.km+"\nKripya sahi भाव bataiye.";
   $("#okWa").href=waLink(msg);$("#okName").textContent=v.name.split(" ")[0];$("#okId").textContent=id;
-  $("#formWrap").hidden=true;$("#okBox").hidden=false;
+  var formWrap = $("#formWrap");
+  var okBox = $("#okBox");
+  formWrap.hidden = true;
+  okBox.removeAttribute("hidden");
+  okBox.style.display = "grid";
+  okBox.setAttribute("tabindex", "-1");
+  okBox.focus({preventScroll:true});
+  requestAnimationFrame(function(){
+    okBox.scrollIntoView({behavior:"auto",block:"center"});
+  });
   try{localStorage.removeItem("sm_draft")}catch(x){}
 });
 
